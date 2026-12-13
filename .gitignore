@@ -1,0 +1,13 @@
+# Nunca publique dumps: contêm IMEI, número de série, chaves e calibração do aparelho
+*.bin
+*.img
+*.mbn
+*.elf
+*.raw
+dump/
+dumps/
+logs/
+*.log
+log_*.txt
+venv/
+__pycache__/
