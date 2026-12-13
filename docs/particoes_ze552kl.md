@@ -1,3 +1,5 @@
+🌐 [English](partitions_ze552kl.en.md) | **Português**
+
 # Tabela de partições: ASUS ZenFone 3 ZE552KL (Z012D), eMMC de 64 GB
 
 Lida via EDL/firehose de um aparelho com firmware WW 15.0410.18xx (Android 8.0).

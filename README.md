@@ -1,3 +1,5 @@
+🌐 [English](README.en.md) | **Português**
+
 # ZenFone 3 ZE552KL (Z012D): diagnóstico e acesso por EDL (9008) no Windows
 
 Notas e scripts de um diagnóstico real de um ZE552KL que **travava no logo da ASUS**. O fastboot
