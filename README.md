@@ -132,6 +132,77 @@ O fastboot apaga antes de gravar. Por isso, num eMMC nesse estado, `fastboot fla
 
 ---
 
+## Programas e drivers usados
+
+Nenhum binário é redistribuído aqui: são de terceiros, e vários são proprietários. Baixe das fontes
+oficiais e confira o **SHA-256**. Os hashes abaixo são dos arquivos que funcionaram neste caso.
+
+### Drivers (Windows 10/11 x64)
+
+| Para quê | Driver | Versão | Onde obter |
+|---|---|---|---|
+| Fastboot (`VID_0B05&PID_4DAF`) | ASUS Android Bootloader Interface (`android_winusb.inf`, assinado pela ASUSTeK) | 8.0.0.3 (16/03/2015) | [Snappy Driver Installer Origin](https://www.glenn.delahoy.com/snappy-driver-installer-origin/), pacote `DP_xMobile_Android`, ou [suporte da ASUS para o ZE552KL](https://www.asus.com/supportonly/zenfone%203%20(ze552kl)/helpdesk_download/) |
+| EDL 9008 (`VID_05C6&PID_9008`) | Qualcomm USB QDLoader (`qcser.inf`, assinado pela Telit) → cria a porta COMx | 2.1.4.4 (17/03/2021) | [Snappy Driver Installer Origin](https://www.glenn.delahoy.com/snappy-driver-installer-origin/): escolha "Qualcomm USB QDLoader **2.1.4.4**" |
+| EDL via libusb (alternativa) | WinUSB pelo Zadig | Zadig 2.9 | [zadig.akeo.ie](https://zadig.akeo.ie) ([release oficial](https://github.com/pbatard/libwdi/releases/tag/v1.5.1)) |
+
+SHA-256 dos arquivos instalados (em `C:\Windows\System32\DriverStore\FileRepository\...`):
+
+```
+# ASUS Android Bootloader Interface 8.0.0.3
+f47fbbe63b9d4220c3de014d03782eca61702034074c902a9cf4eb4b1e990dab  android_winusb.inf
+8d2e15e4f68511793f17f1bfdea4cda8307299d198205f57c124b46ccf2eeea9  androidwinusba64.cat
+
+# Qualcomm USB QDLoader 2.1.4.4
+9cb41d9d6e817d97a79da75bb44a0c626174a6722d5688237fd2ebd4c5d24ed3  qcser.inf
+b0f639aa3635407c45256010c7555b2e562e141172fb2a0fc4944752a84aebc5  qcser.cat
+1a1b1a1762154872d91a8275d072c6d112fb84a0c21c4ec4cc389cea0e826873  qcusbser.sys
+```
+
+No Snappy Driver Installer, marque **só** o driver indicado e prefira os assinados. Os marcados "Não assinado"
+exigem desativar a verificação de assinatura do Windows. Evite os `android_winusb.inf` que vêm em "kits de root":
+alguns foram modificados e o Windows recusa com "o hash do arquivo não está presente no catálogo".
+
+### Programas
+
+| Programa | Versão usada | Onde obter |
+|---|---|---|
+| Python | 3.14 | [python.org](https://www.python.org/downloads/) |
+| pyserial (para os scripts daqui) | 3.5 | `pip install -r requirements.txt` |
+| platform-tools (adb/fastboot) | 37.0.x | [developer.android.com](https://developer.android.com/tools/releases/platform-tools) |
+| bkerler/edl (opcional) | edlclient 3.62, commit `2ce7cf2d8e77` | [github.com/bkerler/edl](https://github.com/bkerler/edl) |
+| Loader firehose | commit `fec03d4441da` de `bkerler/Loaders` | [qualcomm/factory/msm8953/](https://github.com/bkerler/Loaders/tree/main/qualcomm/factory/msm8953), SHA-256 na seção 3 |
+| Firmware oficial | WW 15.0410.1807.75 (Android 8.0, o último) | [suporte da ASUS para o ZE552KL](https://www.asus.com/supportonly/zenfone%203%20(ze552kl)/helpdesk_download/) |
+
+### Instalando o bkerler/edl no Windows com Python 3.14 (opcional)
+
+Os scripts deste repositório **não precisam** do `edl`. Se quiser usá-lo mesmo assim, há três tropeços conhecidos:
+
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install --upgrade pip
+
+# 1) pylzma não tem wheel para 3.14 e pede o Visual C++ Build Tools.
+#    Instale as dependências sem ele (não é usado para eMMC/firehose):
+$req = (Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/bkerler/edl/master/requirements.txt).Content
+.\venv\Scripts\python.exe -m pip install ($req -split "`n" | % { $_.Trim() } | ? { $_ -and $_ -notmatch '^#|pylzma' })
+.\venv\Scripts\python.exe -m pip install --no-deps https://github.com/bkerler/edl/archive/refs/heads/master.zip
+
+# 2) O pacote instala edlclient\edl.py como um link simbólico quebrado (o conteúdo é "../edl.py").
+#    Substitua pelo arquivo real:
+Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/bkerler/edl/master/edl.py `
+  -OutFile .\venv\Lib\site-packages\edlclient\edl.py
+
+# 3) Falta a libusb-1.0.dll para o modo USB (WinUSB/Zadig):
+.\venv\Scripts\python.exe -m pip install libusb-package
+Copy-Item (.\venv\Scripts\python.exe -c "import libusb_package; print(libusb_package.get_library_path())") .\venv\Scripts\
+$env:PATH = "$PWD\venv\Scripts;$env:PATH"
+
+# O edl também quer uma pasta "logs" no diretório atual quando usado com --debugmode:
+New-Item -ItemType Directory -Force logs | Out-Null
+```
+
+---
+
 ## Notas sobre o fastboot do ZE552KL (bootloader Oreo `O-CS4`)
 
 - O driver "ASUS Android Bootloader Interface" **8.0.0.3** (assinado pela ASUSTeK) funciona.
