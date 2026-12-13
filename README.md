@@ -39,7 +39,11 @@ Os botões (Vol+ e Vol-, ou Vol+ e Power) **só levam ao fastboot** no ZE552KL. 
 1. Remova a traseira de vidro com calor (cerca de 80 °C) e a tampa plástica interna (parafusos Phillips).
 2. O ponto de teste são **dois pads minúsculos lado a lado**, no lado direito da placa, logo acima da bateria
    e à esquerda do parafuso do canto inferior direito, abaixo da blindagem metálica grande.
-   Foto de referência: [progkes.com: Testpoint EDL ZE552KL](http://www.progkes.com/2020/12/testpoint-edl-asus-zenfone-3-z012d.html).
+   Os pads são os marcados em vermelho, apontados pela seta "CONNECT 2 PIN FOR EDL MODE":
+
+   <a href="http://www.progkes.com/2020/12/testpoint-edl-asus-zenfone-3-z012d.html"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjLm3XCp5GLUoWieYi6-9CiHJ2AB6hhtfpVUO9iVlX85fsHAV5VVUFuFxjxv_ZT_nRWh8-pjlyhgizkMcNuu4i4ZlKBY10Qc-P6-jktcTT4dqbtvsPCDgCCGFM1-p8vGq53KQe-moHRmE0/s1600/20201125_123202.jpg" alt="Ponto de teste EDL do ZE552KL: dois pads acima da bateria, à direita, ao lado do parafuso" width="480"></a>
+
+   *Foto: [progkes.com (MEDIACAREID-FIX)](http://www.progkes.com/2020/12/testpoint-edl-asus-zenfone-3-z012d.html), exibida a partir do endereço original.*
 3. Com o aparelho **desligado** e a bateria conectada: encoste uma pinça nos 2 pads, conecte o USB,
    espere cerca de 2 s e **solte a pinça**.
 4. No Gerenciador de Dispositivos aparece `QUSB_BULK` ou `Qualcomm HS-USB QDLoader 9008`
